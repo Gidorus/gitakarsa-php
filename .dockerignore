@@ -1,0 +1,10 @@
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+.env
+.git
+.github
+.phpunit.result.cache
+storage/*.key

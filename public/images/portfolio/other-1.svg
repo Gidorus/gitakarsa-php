@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900">
+  <rect width="800" height="900" fill="#0c1018"/>
+  <rect x="120" y="160" width="560" height="460" fill="none" stroke="#e8c47a" stroke-width="2" opacity=".45"/>
+  <path d="M120 620 C 280 500, 520 740, 680 560" fill="none" stroke="#e8c47a" stroke-width="2"/>
+  <text x="400" y="780" text-anchor="middle" fill="#e8c47a" font-size="22" letter-spacing="8" font-family="sans-serif">OTHER EVENTS</text>
+</svg>

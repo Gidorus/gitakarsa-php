@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200">
+  <rect width="1000" height="1200" fill="#10131a"/>
+  <radialGradient id="g" cx="40%" cy="30%" r="70%">
+    <stop offset="0%" stop-color="#e8c47a" stop-opacity=".3"/>
+    <stop offset="100%" stop-color="#10131a" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1000" height="1200" fill="url(#g)"/>
+  <rect x="90" y="620" width="160" height="280" fill="#1b202c"/>
+  <rect x="750" y="620" width="160" height="280" fill="#1b202c"/>
+  <rect x="220" y="900" width="560" height="16" fill="#e8c47a" opacity=".35"/>
+  <text x="500" y="1080" text-anchor="middle" fill="#d7b36a" font-size="20" letter-spacing="6" font-family="sans-serif">GITAKARSA</text>
+</svg>

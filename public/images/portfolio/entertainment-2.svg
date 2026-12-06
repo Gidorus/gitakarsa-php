@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100">
+  <rect width="900" height="1100" fill="#120e0a"/>
+  <circle cx="450" cy="420" r="220" fill="none" stroke="#e8c47a" stroke-width="4" opacity=".4"/>
+  <circle cx="450" cy="420" r="80" fill="#e8c47a" opacity=".15"/>
+  <text x="450" y="900" text-anchor="middle" fill="#e8c47a" font-size="24" letter-spacing="8" font-family="sans-serif">ENTERTAINMENT</text>
+</svg>
