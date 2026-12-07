@@ -34,9 +34,9 @@ Aplikasi web resmi **Gitakarsa**, penyedia layanan *sound system*, *entertainmen
 
 Service aplikasi (`app`) di `compose.yaml` **tidak menggunakan image jadi**, melainkan di-build langsung dari source code dan `Dockerfile` (`build: context: .`, `dockerfile: Dockerfile`).
 
-### 1. Perintah Menjalankan & Build dari Source Code
+### 1. Perintah Menjalankan & Build dari Source Code dengan Detach
 ```bash
-docker compose up -d --build
+docker compose up -d
 ```
 
 Setelah container berjalan:
