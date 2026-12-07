@@ -42,12 +42,12 @@ docker compose up -d --build
 Setelah container berjalan:
 - **Aplikasi Web:** http://localhost:8000
 - **Login Admin Dashboard (`/login` -> `/dashboard`):**
-  - **Email:** `gregorius245314102@gitakarsa.com`
-  - **Password:** `gregorius245314102`
+  - **Email:** `admin@gitakarsa.com`
+  - **Password:** `admin123`
 - **PostgreSQL (`127.0.0.1:5432`):**
   - **Database:** `gitakarsa`
-  - **Username:** `gregorius_245314102`
-  - **Password:** `gregorius245314102`
+  - **Username:** `nama`
+  - **Password:** `nim`
 
 ### 2. Perintah Selain `docker compose up` yang Perlu Dijalankan / Diketahui
 
