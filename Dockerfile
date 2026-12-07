@@ -36,5 +36,5 @@ RUN php artisan storage:link --force \
 
 EXPOSE 8000
 
-# 7. Jalankan migrasi & seeder idempoten saat database siap, optimize config, lalu jalankan server port 8000
+# 7. Jalankan migrasi & seeder saat database siap, optimize config, lalu jalankan server port 8000
 CMD ["sh", "-c", "php artisan migrate --seed --force && php artisan optimize && php artisan serve --host=0.0.0.0 --port=8000"]
