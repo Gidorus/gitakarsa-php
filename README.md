@@ -34,9 +34,9 @@ Aplikasi web resmi **Gitakarsa**, penyedia layanan *sound system*, *entertainmen
 
 Service aplikasi (`app`) di `compose.yaml` **tidak menggunakan image jadi**, melainkan di-build langsung dari source code dan `Dockerfile` (`build: context: .`, `dockerfile: Dockerfile`).
 
-### 1. Perintah Menjalankan & Build dari Source Code
+### 1. Perintah Menjalankan & Build dari Source Code dengan Detach
 ```bash
-./docker/compose-up.sh
+docker compose up -d --build
 ```
 
 Skrip menunggu proses build selesai, lalu menjalankan container di background dan mengembalikan terminal.
@@ -44,12 +44,12 @@ Skrip menunggu proses build selesai, lalu menjalankan container di background da
 Setelah container berjalan:
 - **Aplikasi Web:** http://localhost:8000
 - **Login Admin Dashboard (`/login` -> `/dashboard`):**
-  - **Email:** `gregorius245314102@gitakarsa.com`
-  - **Password:** `gregorius245314102`
+  - **Email:** `admin@gitakarsa.com`
+  - **Password:** `admin123`
 - **PostgreSQL (`127.0.0.1:5432`):**
   - **Database:** `gitakarsa`
-  - **Username:** `gregorius_245314102`
-  - **Password:** `gregorius245314102`
+  - **Username:** `nama`
+  - **Password:** `nim`
 
 ### 2. Perintah Selain `docker compose up` yang Perlu Dijalankan / Diketahui
 
