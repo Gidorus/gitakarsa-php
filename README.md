@@ -36,8 +36,10 @@ Service aplikasi (`app`) di `compose.yaml` **tidak menggunakan image jadi**, mel
 
 ### 1. Perintah Menjalankan & Build dari Source Code
 ```bash
-docker compose up -d --build
+./docker/compose-up.sh
 ```
+
+Skrip menunggu proses build selesai, lalu menjalankan container di background dan mengembalikan terminal.
 
 Setelah container berjalan:
 - **Aplikasi Web:** http://localhost:8000
@@ -53,12 +55,12 @@ Setelah container berjalan:
 
 - **Build ulang image saat pertama kali atau setelah mengubah kode/Dockerfile:**
   ```bash
-  docker compose up -d --build
+  ./docker/compose-up.sh
   ```
 - **Reset volume database jika mengubah kredensial `POSTGRES_USER` / `POSTGRES_PASSWORD` (atau jika volume lama masih tersimpan):**
   ```bash
   docker compose down -v
-  docker compose up -d --build
+  ./docker/compose-up.sh
   ```
 - **Memantau status & log startup container:**
   ```bash

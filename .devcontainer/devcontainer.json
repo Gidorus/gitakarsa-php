@@ -1,0 +1,37 @@
+{
+    "name": "Gitakarsa",
+    "dockerComposeFile": ["../compose.yaml"],
+    "service": "app",
+    "workspaceFolder": "/app",
+    "forwardPorts": [8000, 5173, 5432],
+    "portsAttributes": {
+        "8000": {
+            "label": "Gitakarsa Melodi",
+            "onAutoForward": "notify"
+        },
+        "5173": {
+            "label": "Vite Dev Server",
+            "onAutoForward": "silent"
+        },
+        "5432": {
+            "label": "PostgreSQL",
+            "onAutoForward": "silent"
+        }
+    },
+    "postCreateCommand": "sh -c 'composer install --no-interaction && npm install'",
+    "postStartCommand": "sh /app/.devcontainer/start-dev.sh",
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "sh"
+            },
+            "extensions": [
+                "bmewburn.vscode-intelephense-client",
+                "laravel.vscode-laravel",
+                "bradlc.vscode-tailwindcss",
+                "dbaeumer.vscode-eslint"
+            ]
+        }
+    },
+    "remoteUser": "root"
+}
