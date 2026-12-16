@@ -1,21 +1,31 @@
 services:
     app:
+        # Bangun image dari target dev pada Dockerfile untuk lingkungan coding.
         build:
             context: .
             dockerfile: Dockerfile
             target: dev
         image: gitakarsa-php-app
+        # Hindari Compose mencoba mengambil image ini dari registry.
         pull_policy: never
         container_name: gitakarsa-laravel
         restart: unless-stopped
+        # Port aplikasi Laravel dan server Vite.
         ports:
             - '8000:8000'
             - '5173:5173'
+
+        # Mount kode lokal agar perubahan langsung terlihat di container.
+        # Volume terpisah menyimpan server VS Code di antara sesi container.
         volumes:
             - .:/app:cached
             - vscode-server:/root/.vscode-server
+
+        # Nonaktifkan entrypoint image dan biarkan container tetap hidup
+        # agar dapat digunakan sebagai lingkungan kerja Dev Container.
         entrypoint: []
         command: sleep infinity
+        # Konfigurasi aplikasi serta koneksi ke layanan PostgreSQL di bawah.
         environment:
             APP_ENV: local
             APP_DEBUG: 'true'
@@ -26,28 +36,35 @@ services:
             DB_DATABASE: ${DB_DATABASE:-gitakarsa}
             DB_USERNAME: ${DB_USERNAME}
             DB_PASSWORD: ${DB_PASSWORD}
+        # Mulai aplikasi hanya setelah pemeriksaan kesehatan database berhasil.
         depends_on:
             db:
                 condition: service_healthy
 
     db:
+        # Database PostgreSQL untuk pengembangan lokal.
         image: postgres:17-alpine
         container_name: gitakarsa-postgres
         restart: unless-stopped
         environment:
+            # Nama database dan kredensial diambil dari environment host.
             POSTGRES_DB: ${DB_DATABASE:-gitakarsa}
             POSTGRES_USER: ${DB_USERNAME}
             POSTGRES_PASSWORD: ${DB_PASSWORD}
+        # Publikasikan port PostgreSQL agar dapat diakses dari host.
         ports:
             - '5432:5432'
+        # Simpan data database di volume bernama agar tetap ada setelah restart.
         volumes:
             - pgdata:/var/lib/postgresql/data
+        # Compose menandai database sehat setelah pg_isready berhasil.
         healthcheck:
             test: ['CMD-SHELL', 'pg_isready -U ${DB_USERNAME} -d ${DB_DATABASE:-gitakarsa}']
             interval: 5s
             timeout: 5s
             retries: 5
 
+# Volume persisten untuk data PostgreSQL dan server VS Code.
 volumes:
     pgdata:
-    vscode-server: 
+    vscode-server:

@@ -36,6 +36,8 @@ export type PortfolioItem = {
     category: PortfolioCategory;
     categoryLabel: string;
     image: string;
+    description?: string | null;
+    location?: string | null;
     placeholder: boolean;
 };
 

@@ -15,6 +15,7 @@ const links = [
 export function SiteNavbar() {
     const { contact, url } = usePage().props;
     const [scrolled, setScrolled] = useState(false);
+    const [scrollProgress, setScrollProgress] = useState(0);
     const [open, setOpen] = useState(false);
     const wa = whatsappUrl(
         contact.whatsapp,
@@ -22,7 +23,15 @@ export function SiteNavbar() {
     );
 
     useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 24);
+        const onScroll = () => {
+            const top = window.scrollY;
+            setScrolled(top > 24);
+            const maxScroll =
+                document.documentElement.scrollHeight - window.innerHeight;
+            setScrollProgress(
+                maxScroll > 0 ? Math.min(100, (top / maxScroll) * 100) : 0,
+            );
+        };
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -47,6 +56,11 @@ export function SiteNavbar() {
                     : 'border-b border-transparent bg-gradient-to-b from-black/55 to-transparent'
             }`}
         >
+            <div
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#f6dfb0] via-[#e8c47a] to-[#c4923a] transition-[width] duration-150"
+                style={{ width: `${scrollProgress}%` }}
+                aria-hidden="true"
+            />
             <div className="gk-container flex items-center justify-between py-4">
                 <BrandLogo />
                 <nav

@@ -1,9 +1,14 @@
 {
+    // Nama lingkungan pengembangan yang ditampilkan oleh VS Code.
     "name": "Gitakarsa",
+    // Gunakan layanan app dan konfigurasi container dari Compose di direktori induk.
     "dockerComposeFile": ["../compose.yaml"],
     "service": "app",
+    // Folder proyek yang dibuka di dalam container.
     "workspaceFolder": "/app",
+    // Teruskan port aplikasi, Vite, dan PostgreSQL ke lingkungan VS Code.
     "forwardPorts": [8000, 5173, 5432],
+    // Beri nama port dan atur perilaku notifikasi saat port diteruskan otomatis.
     "portsAttributes": {
         "8000": {
             "label": "Gitakarsa Melodi",
@@ -18,8 +23,11 @@
             "onAutoForward": "silent"
         }
     },
+    // Pasang dependensi proyek setelah container dibuat.
     "postCreateCommand": "sh -c 'composer install --no-interaction && npm install'",
+    // Jalankan skrip pengembangan proyek setiap container dimulai.
     "postStartCommand": "sh /app/.devcontainer/start-dev.sh",
+    // Pengaturan khusus VS Code yang diterapkan saat workspace dibuka.
     "customizations": {
         "vscode": {
             "settings": {
@@ -33,5 +41,6 @@
             ]
         }
     },
+    // Jalankan VS Code sebagai root di dalam container.
     "remoteUser": "root"
 }

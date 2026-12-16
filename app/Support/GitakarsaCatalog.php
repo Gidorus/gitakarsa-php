@@ -2,6 +2,10 @@
 
 namespace App\Support;
 
+use App\Models\Portfolio;
+use Illuminate\Support\Facades\Schema;
+use Throwable;
+
 final class GitakarsaCatalog
 {
     /**
@@ -100,13 +104,32 @@ final class GitakarsaCatalog
      */
     public static function portfolio(): array
     {
+        try {
+            if (Schema::hasTable('portfolios')) {
+                $items = Portfolio::query()
+                    ->orderBy('sort_order')
+                    ->orderBy('id')
+                    ->get();
+
+                if ($items->isNotEmpty()) {
+                    return $items
+                        ->map(fn (Portfolio $item): array => $item->toFrontendArray())
+                        ->values()
+                        ->all();
+                }
+            }
+        } catch (Throwable) {
+            // Fall back to static catalog when database is unavailable
+        }
+
         return [
             [
                 'id' => 'wedding-1',
                 'title' => 'Wedding Event',
                 'category' => 'wedding',
                 'categoryLabel' => 'Wedding Event',
-                'image' => '/images/portfolio/wedding-1.svg',
+                'image' => '/images/hero/stage-2.jpg',
+                'description' => 'Ilustrasi konsep tata suara elegan untuk resepsi ballroom.',
                 'placeholder' => true,
             ],
             [
@@ -114,7 +137,8 @@ final class GitakarsaCatalog
                 'title' => 'Wedding Event',
                 'category' => 'wedding',
                 'categoryLabel' => 'Wedding Event',
-                'image' => '/images/portfolio/wedding-2.svg',
+                'image' => '/images/hero/stage-3.jpg',
+                'description' => 'Ilustrasi konsep audio yang menyatu dengan suasana acara pernikahan.',
                 'placeholder' => true,
             ],
             [
@@ -122,7 +146,8 @@ final class GitakarsaCatalog
                 'title' => 'Gathering',
                 'category' => 'gathering',
                 'categoryLabel' => 'Gathering',
-                'image' => '/images/portfolio/gathering-1.svg',
+                'image' => '/images/portfolio/gathering-live.jpg',
+                'description' => 'Ilustrasi tata suara untuk sambutan, presentasi, dan hiburan acara perusahaan.',
                 'placeholder' => true,
             ],
             [
@@ -130,7 +155,8 @@ final class GitakarsaCatalog
                 'title' => 'Gathering',
                 'category' => 'gathering',
                 'categoryLabel' => 'Gathering',
-                'image' => '/images/portfolio/gathering-2.svg',
+                'image' => '/images/hero/stage-3.jpg',
+                'description' => 'Ilustrasi sistem audio untuk gala dinner dan pertemuan perusahaan.',
                 'placeholder' => true,
             ],
             [
@@ -138,7 +164,8 @@ final class GitakarsaCatalog
                 'title' => 'Entertainment',
                 'category' => 'entertainment',
                 'categoryLabel' => 'Entertainment',
-                'image' => '/images/portfolio/entertainment-1.svg',
+                'image' => '/images/portfolio/entertainment-live.jpg',
+                'description' => 'Ilustrasi panggung live music dengan dukungan tata suara dan pencahayaan.',
                 'placeholder' => true,
             ],
             [
@@ -146,7 +173,8 @@ final class GitakarsaCatalog
                 'title' => 'Entertainment',
                 'category' => 'entertainment',
                 'categoryLabel' => 'Entertainment',
-                'image' => '/images/portfolio/entertainment-2.svg',
+                'image' => '/images/hero/stage-1.jpg',
+                'description' => 'Ilustrasi sistem audio panggung untuk pertunjukan musik dan festival.',
                 'placeholder' => true,
             ],
             [
@@ -154,7 +182,8 @@ final class GitakarsaCatalog
                 'title' => 'Installation Project',
                 'category' => 'installation',
                 'categoryLabel' => 'Installation Project',
-                'image' => '/images/portfolio/installation-1.svg',
+                'image' => '/images/hero/stage-3.jpg',
+                'description' => 'Ilustrasi instalasi audio untuk ballroom, aula, dan ruang pertemuan.',
                 'placeholder' => true,
             ],
             [
@@ -162,7 +191,8 @@ final class GitakarsaCatalog
                 'title' => 'Other Events',
                 'category' => 'other',
                 'categoryLabel' => 'Other Events',
-                'image' => '/images/portfolio/other-1.svg',
+                'image' => '/images/hero/stage-1.jpg',
+                'description' => 'Ilustrasi kebutuhan audio untuk acara komunitas dan kegiatan khusus.',
                 'placeholder' => true,
             ],
         ];

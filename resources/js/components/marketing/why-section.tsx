@@ -1,3 +1,5 @@
+import { Reveal } from '@/components/marketing/reveal';
+
 const reasons = [
     {
         num: '01',
@@ -30,26 +32,31 @@ export function WhySection() {
     return (
         <section className="py-16 md:py-24">
             <div className="gk-container">
-                <p className="gk-kicker">Our approach</p>
-                <h2 className="gk-display mt-4 max-w-xl text-3xl font-bold text-white sm:text-4xl">
-                    Why Choose Gitakarsa?
-                </h2>
+                <Reveal>
+                    <p className="gk-kicker">Our approach</p>
+                    <h2 className="gk-display mt-4 max-w-xl text-3xl font-bold text-white sm:text-4xl">
+                        Why Choose Gitakarsa?
+                    </h2>
+                </Reveal>
                 <div className="mt-10 grid gap-5 rounded-[2rem] border border-white/10 bg-[#0c1018] p-6 md:grid-cols-2 lg:grid-cols-5">
-                    {reasons.map((reason) => (
-                        <article
+                    {reasons.map((reason, reasonIndex) => (
+                        <Reveal
                             key={reason.num}
+                            delay={reasonIndex * 70}
                             className="border-b border-white/10 pb-5 last:border-0 lg:border-r lg:border-b-0 lg:pr-5 lg:pb-0"
                         >
-                            <p className="gk-display text-2xl font-bold text-[#e8c47a]">
-                                {reason.num}
-                            </p>
-                            <h3 className="mt-3 text-sm font-semibold text-white">
-                                {reason.title}
-                            </h3>
-                            <p className="mt-2 text-xs leading-6 text-[#f4efe4]/65">
-                                {reason.text}
-                            </p>
-                        </article>
+                            <article className="group h-full transition-transform duration-300 hover:-translate-y-1">
+                                <p className="gk-display text-2xl font-bold text-[#e8c47a] transition-colors group-hover:text-[#f6dfb0]">
+                                    {reason.num}
+                                </p>
+                                <h3 className="mt-3 text-sm font-semibold text-white">
+                                    {reason.title}
+                                </h3>
+                                <p className="mt-2 text-xs leading-6 text-[#f4efe4]/65">
+                                    {reason.text}
+                                </p>
+                            </article>
+                        </Reveal>
                     ))}
                 </div>
             </div>

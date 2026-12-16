@@ -30,6 +30,9 @@ class DatabaseSeeder extends Seeder
                 ->create();
         }
 
-        $this->call(ServiceSeeder::class);
+        $this->call([
+            ServiceSeeder::class,
+            PortfolioSeeder::class,
+        ]);
     }
 }
